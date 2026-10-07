@@ -22,7 +22,6 @@ showBreadcrumbs = false
   <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">September 2026</h3>
   <ul class="mt-2 list-inside list-disc space-y-1 text-neutral-900 dark:text-neutral-100">
     <li>The Lange Lab has officially opened it's doors at Weill Cornell Medicine's Department of Biochemistry and Biophysics!</li>
-      <li>We have an <a href="https://jobs.weill.cornell.edu/NY/job/New-York-Research-Technician-I-NY-10065/1426700200/" target="_blank">opening for a Research Technician I</a> - come join us!</li>
   </ul>
 </div>
 </div>

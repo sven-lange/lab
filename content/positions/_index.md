@@ -16,8 +16,7 @@ showSummary = true
 <div class="position-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
   <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Current Openings</h3>
   <p class="mt-2 text-neutral-700 dark:text-neutral-300">
-  We are always interested in motivated and talented people, even if there is currently no position advertised. <br><br>
-     September 2026: We have an <a href="https://jobs.weill.cornell.edu/NY/job/New-York-Research-Technician-I-NY-10065/1426700200/" target="_blank">opening for a Research Technician I</a> - come join us!
+  We are always interested in motivated and talented people, even if there is currently no position advertised. <br>
   </p>
 </div>
 
