@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Nature Chemical Biology"
   doi = "10.1038/s41589-021-00833-3"
+  pdf = "/pdfs/2021-lange-linking-k29.pdf"
 +++

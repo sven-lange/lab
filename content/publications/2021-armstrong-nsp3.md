@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "PLOS ONE"
   doi = "10.1371/JOURNAL.PONE.0253364"
+  pdf = "/pdfs/2021-armstrong-nsp3.pdf"
 +++

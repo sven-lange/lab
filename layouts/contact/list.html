@@ -9,32 +9,64 @@
       {{ end }}
     </header>
 
-    <div class="contact-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
-      <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">Sven M. Lange, Ph.D.</h3>
-      <p class="mt-1 text-base italic text-neutral-700 dark:text-neutral-300">Assistant Professor</p>
+    <!-- Name/address and department side by side on wide screens; stacked below 1024px (.contact-grid in custom.css) -->
+    <div class="contact-grid">
+      <div class="contact-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
+        <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">Sven M. Lange, Ph.D.</h3>
+        <p class="mt-1 text-base italic text-neutral-700 dark:text-neutral-300">Assistant Professor</p>
 
-      <div class="mt-4 text-neutral-700 dark:text-neutral-300">
-        Department of Biochemistry & Biophysics<br>
-        Weill Cornell Medicine<br>
-        1300 York Avenue | A-212<br>
-        New York, NY 10065
+        <div class="mt-4 text-neutral-700 dark:text-neutral-300">
+          Department of Biochemistry & Biophysics<br>
+          Weill Cornell Medicine<br>
+          1300 York Avenue | A-212<br>
+          New York, NY 10065
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center gap-4 text-neutral-600 dark:text-neutral-400">
+          <a
+            href="#"
+            data-email="{{ "sml4006@med.cornell.edu" | base64Encode }}"
+            class="email-link contact-link inline-flex items-center gap-2 transition hover:text-primary-700 dark:hover:text-primary-400">
+            <span class="icon h-5 w-5">{{ partial "icon.html" "email" }}</span>
+            <span>Email</span>
+          </a>
+          <a
+            href="https://bsky.app/profile/sven-m-lange.bsky.social"
+            target="_blank"
+            rel="me noopener noreferrer"
+            class="contact-link inline-flex items-center gap-2 transition hover:text-primary-700 dark:hover:text-primary-400">
+            <span class="icon h-5 w-5">{{ partial "icon.html" "bluesky" }}</span>
+            <span>Bluesky</span>
+          </a>
+        </div>
       </div>
 
-      <div class="mt-5 flex flex-wrap items-center gap-4 text-neutral-600 dark:text-neutral-400">
-        <a
-          href="mailto:sml4006@med.cornell.edu"
-          class="contact-link inline-flex items-center gap-2 transition hover:text-primary-700 dark:hover:text-primary-400">
-          <span class="icon h-5 w-5">{{ partial "icon.html" "email" }}</span>
-          <span>Email</span>
-        </a>
-        <a
-          href="https://bsky.app/profile/sven-m-lange.bsky.social"
-          target="_blank"
-          rel="me noopener noreferrer"
-          class="contact-link inline-flex items-center gap-2 transition hover:text-primary-700 dark:hover:text-primary-400">
-          <span class="icon h-5 w-5">{{ partial "icon.html" "bluesky" }}</span>
-          <span>Bluesky</span>
-        </a>
+      <div class="contact-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
+        <div class="flex h-full flex-col items-center justify-center gap-4">
+          <a href="https://biochem.weill.cornell.edu/" target="_blank" rel="noopener noreferrer" aria-label="Department of Biochemistry &amp; Biophysics website">
+            <img src="/img/WCM_BnB_logo.png"
+                 alt="Weill Cornell Biochemistry & Biophysics Logo"
+                 class="opacity-80 transition hover:opacity-100" style="width: 20rem;">
+          </a>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a
+              href="https://www.youtube.com/watch?v=Grvd9lIAQxQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white/90 px-6 py-3 text-sm font-semibold text-neutral-800 shadow-sm backdrop-blur-sm transition hover:bg-white dark:border-neutral-600 dark:bg-neutral-800/90 dark:text-neutral-100 dark:hover:bg-neutral-700">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+              Watch: Welcome to Weill Cornell Medicine
+            </a>
+            <a
+              href="https://biochem.weill.cornell.edu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white/90 px-6 py-3 text-sm font-semibold text-neutral-800 shadow-sm backdrop-blur-sm transition hover:bg-white dark:border-neutral-600 dark:bg-neutral-800/90 dark:text-neutral-100 dark:hover:bg-neutral-700">
+              Department website
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 4h6v6M10 14L20 4M20 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1h5"></path></svg>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -50,54 +82,15 @@
         <source src="{{ $streetVideo.RelPermalink }}" type="video/mp4">
       </video>
       <script>document.currentScript.previousElementSibling.playbackRate = 0.5;</script>
-      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-      <div id="lange-lab-map" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 320px; height: 220px; border-radius: 12px; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.8);"></div>
-      <script>
-        (function () {
-          var map = L.map("lange-lab-map", {
-            zoomControl: false,
-            zoomSnap: 1,
-            minZoom: 2,
-            maxZoom: 18,
-            scrollWheelZoom: false,
-            dragging: true
-          }).setView([40.76472, -73.95482], 3);
-          L.control.zoom({ position: "topright" }).addTo(map);
-          L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-            subdomains: "abcd",
-            maxZoom: 20
-          }).addTo(map);
-          var pin = L.divIcon({
-            className: "lange-lab-marker",
-            html: '<div class="lange-lab-pin"><span class="lange-lab-label">Lange Lab</span></div>',
-            iconSize: [12, 17],
-            iconAnchor: [6, 17]
-          });
-          L.marker([40.76472, -73.95482], { icon: pin }).addTo(map);
-        })();
-      </script>
+      <!-- Keyless Google Maps embed; grayscale filter gives the black-and-white look (CARTO tiles now require an API key) -->
+      <iframe
+        id="lange-lab-map"
+        title="Map: Weill Cornell Medicine, 1300 York Avenue, New York"
+        src="https://maps.google.com/maps?q=Weill+Cornell+Medicine,+1300+York+Ave,+New+York,+NY+10065&z=15&hl=en&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100% - 2rem)); height: clamp(220px, 40vw, 300px); border-radius: 12px; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.8);"></iframe>
     </div>
     {{ end }}
-
-    <div class="contact-card mt-5 rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
-      <div class="flex flex-col items-center gap-4">
-        <a
-          href="https://www.youtube.com/watch?v=Grvd9lIAQxQ"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2.5 rounded-xl border border-neutral-300 bg-white/90 px-6 py-3 text-sm font-semibold text-neutral-800 shadow-sm backdrop-blur-sm transition hover:bg-white dark:border-neutral-600 dark:bg-neutral-800/90 dark:text-neutral-100 dark:hover:bg-neutral-700">
-          Learn more about WCM
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-          </svg>
-        </a>
-        <a href="https://biochem.weill.cornell.edu/" target="_blank" rel="noopener noreferrer">
-          <img src="/img/WCM_BnB_logo.png"
-               alt="Weill Cornell Biochemistry & Biophysics Logo"
-               class="w-48 opacity-80 transition hover:opacity-100">
-        </a>
-      </div>
-    </div>
   </article>
 {{ end }}

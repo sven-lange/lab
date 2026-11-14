@@ -14,4 +14,5 @@ showReadingTime = false
   authorNotes = "" # optional, for symbols like * co-first, # corresponding
   journal = ""
   doi = ""
+  pdf = "" # optional: put the file in static/pdfs/ and use "/pdfs/<file>.pdf"
 +++

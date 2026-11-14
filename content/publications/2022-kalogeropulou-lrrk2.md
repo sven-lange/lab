@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "The Biochemical Journal"
   doi = "10.1042/BCJ20220161"
+  pdf = "/pdfs/2022-kalogeropulou-lrrk2.pdf"
 +++

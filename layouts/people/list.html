@@ -29,6 +29,35 @@
             {{ range sort (sort $currentMembers "Title" "asc") "Weight" "asc" }}
               {{ partial "people/member-card.html" . }}
             {{ end }}
+
+            {{/* Placeholder inviting future lab members */}}
+            <section class="people-member rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
+              <div class="people-member-layout flex flex-col sm:flex-row sm:items-start">
+                <div class="shrink-0">
+                  <div class="people-member-photo people-member-photo-fallback overflow-hidden rounded-full">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="h-full w-full" aria-hidden="true">
+                      <circle cx="12" cy="9.5" r="4.5"/>
+                      <path d="M3 24c0-5.2 4-9 9-9s9 3.8 9 9z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">This could be you!</h3>
+                  <p class="mt-1 text-base italic text-neutral-700 dark:text-neutral-300">Future Lab Member</p>
+                  <div class="prose mt-4 max-w-none dark:prose-invert">
+                    <p>We are building a team of curious, motivated scientists to uncover how ubiquitin signals control intracellular transport. If you are excited about structural biology, biochemistry, and cell biology, we would love to hear from you.</p>
+                  </div>
+                  <a
+                    href="{{ "positions/" | relURL }}"
+                    class="mt-5 inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white/90 px-6 py-3 text-sm font-semibold text-neutral-800 shadow-sm backdrop-blur-sm transition hover:bg-white dark:border-neutral-600 dark:bg-neutral-800/90 dark:text-neutral-100 dark:hover:bg-neutral-700">
+                    Join Us
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </section>
           </div>
         </section>
       {{ end }}

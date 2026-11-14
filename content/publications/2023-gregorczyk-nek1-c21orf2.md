@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Life Science Alliance"
   doi = "10.26508/lsa.202201740"
+  pdf = "/pdfs/2023-gregorczyk-nek1-c21orf2.pdf"
 +++

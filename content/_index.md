@@ -21,7 +21,7 @@ showBreadcrumbs = false
 <div class="news-card rounded-2xl p-5 shadow-sm backdrop-blur-sm" data-scroll-reveal="fade-left">
   <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">September 2026</h3>
   <ul class="mt-2 list-inside list-disc space-y-1 text-neutral-900 dark:text-neutral-100">
-    <li>The Lange Lab has officially opened it's doors at Weill Cornell Medicine's Department of Biochemistry and Biophysics!</li>
+    <li>The Lange Lab has officially opened its doors at Weill Cornell Medicine's Department of Biochemistry and Biophysics!</li>
   </ul>
 </div>
 </div>

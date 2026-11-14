@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Structure"
   doi = "10.1016/j.str.2020.11.004"
+  pdf = "/pdfs/2020-lange-dimeric-irak3.pdf"
 +++

@@ -25,7 +25,7 @@ cardView = false
 <div class="research-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
   <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Allosteric Regulation of Ubiquitin Binders During Transport Events</h3>
   <p class="mt-2 text-neutral-700 dark:text-neutral-300">
-    A recently discovered mechanism establishes <a href="https://doi.org/10.1016/j.cell.2025.07.043" target="_blank" rel="noopener noreferrer" class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 underline underline-offset-2">how the small GTPase ARL3 allosterically regulates ubiquitin binding by the ciliary adapter CFAP36</a>, thereby controlling the export of damaged proteins from cilia. We will expand on this concept to explore the spatio-temporal control of ubiquitin-dependent transport events in the cell.
+    A recently discovered mechanism establishes <a href="https://doi.org/10.1016/j.cell.2025.07.043" target="_blank" rel="noopener noreferrer" class="text-primary-800 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 underline underline-offset-2">how the small GTPase ARL3 allosterically regulates ubiquitin binding by the ciliary adapter CFAP36</a>, thereby controlling the export of damaged proteins from cilia. We will expand on this concept to explore the spatio-temporal control of ubiquitin-dependent transport events in the cell.
   </p>
 </div>
 

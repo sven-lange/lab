@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Structure"
   doi = "10.1016/j.str.2015.08.016"
+  pdf = "/pdfs/2015-lokaj.pdf"
 +++

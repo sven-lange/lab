@@ -309,7 +309,9 @@
         var isiOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
         var isSmallScreen = window.matchMedia && window.matchMedia("(max-width: 1024px)").matches;
         var hasTouch = (navigator.maxTouchPoints || 0) > 0;
-        return isiOS || (isSmallScreen && hasTouch);
+        // Safari plays WebM but ignores VP9 alpha (black background), so it gets the pre-composited light/dark MP4s
+        var isSafari = /Apple/.test(navigator.vendor || "");
+        return isiOS || isSafari || (isSmallScreen && hasTouch);
       }
 
       function activateMobileVideoMode() {

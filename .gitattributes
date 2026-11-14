@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# PDFs are binary: never normalize line endings (some PDFs look like text to git)
+*.pdf binary

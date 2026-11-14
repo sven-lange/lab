@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Cell"
   doi = "10.1016/j.cell.2025.07.043"
+  pdf = "/pdfs/2025-lange-cilia-cell.pdf"
 +++

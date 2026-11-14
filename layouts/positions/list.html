@@ -19,7 +19,7 @@
     </div>
 
     {{ with .Content }}
-      <div class="prose mt-5 max-w-none dark:prose-invert">{{ . }}</div>
+      <div class="prose mt-5 max-w-none dark:prose-invert" style="max-width: none;">{{ . }}</div>
     {{ end }}
 
     {{ if gt (len .Pages) 0 }}

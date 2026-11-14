@@ -29,6 +29,12 @@
   visibility: visible;
 }
 
+/* Intro videos sit inside .prose, whose 2em video margin would shift them 32px down */
+#home-background-video,
+video.home-mobile-video {
+  margin: 0;
+}
+
 #home-background-video.is-hidden {
   opacity: 0;
   visibility: hidden;
@@ -112,25 +118,25 @@ body.home-intro-complete #hero-content > div:first-child {
 
 /* News section — hidden during intro, shown after */
 #home-news h2 {
-  color: #111827;
+  color: #262626;
 }
 
 #home-news,
 #home-news p,
 #home-news li,
 #home-news span {
-  color: #111827;
+  color: #262626;
 }
 
 html.dark #home-news h2 {
-  color: #f3f4f6 !important;
+  color: rgb(var(--color-neutral)) !important;
 }
 
 html.dark #home-news,
 html.dark #home-news p,
 html.dark #home-news li,
 html.dark #home-news span {
-  color: #e5e7eb;
+  color: rgb(var(--color-neutral));
 }
 
 #home-news {
@@ -211,11 +217,11 @@ body.home-intro-complete #home-news {
 /* Elegant dark mode palette override (cool slate tone) */
 /* Landing page title color */
 .home-landing-title {
-  color: #111827;
+  color: #262626;
 }
 
 html.dark .home-landing-title {
-  color: #f3f4f6 !important;
+  color: rgb(var(--color-neutral)) !important;
 }
 
 html:not(.dark) body {
@@ -259,8 +265,8 @@ html.dark .dark\:to-neutral-800 {
 .people-member-photo {
   width: var(--people-headshot-size-mobile);
   height: var(--people-headshot-size-mobile);
-  border: 2px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.12);
+  border: 2px solid rgba(38, 38, 38, 0.12);
+  box-shadow: 0 8px 24px rgba(38, 38, 38, 0.12);
 }
 
 .people-member-layout {
@@ -279,18 +285,18 @@ html.dark .dark\:to-neutral-800 {
 }
 
 html.dark .people-member-photo {
-  border-color: rgba(148, 163, 184, 0.25);
-  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.42);
+  border-color: rgba(239, 230, 211, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
 }
 
 .people-member-photo-fallback {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #1e3a8a;
+  background: rgb(var(--color-neutral));
+  color: #262626;
 }
 
 html.dark .people-member-photo-fallback {
-  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-  color: #cbd5e1;
+  background: rgba(38, 38, 38, 0.92);
+  color: rgb(var(--color-neutral));
 }
 
 .people-member-link {
@@ -333,28 +339,49 @@ html.dark .email-link.m-1.rounded:hover {
   margin-top: 4rem;
 }
 
-/* Publications links should match the site's primary link styling */
-.publication-card a,
-.publication-card a:visited {
-  color: rgb(var(--color-primary-600));
+/* Publications: lab members' names link to their profile but stay bold text color (see .publication-card strong) */
+.publication-card a {
+  color: inherit;
   text-decoration: none;
-  text-decoration-color: rgb(var(--color-primary-300));
   font-weight: 500;
 }
 
+/* Uniform text-link style (from the publication titles): regular weight, no underline;
+   light #99430a (5.7:1 on cards), dark peach #fdba74 (9:1); hover -> gold + underline.
+   a.text-primary-800 = inline-styled links outside .prose (e.g. Photos fallback); theme heading anchors (#) keep their faint style. */
+.prose a:not([aria-label="Anchor"]),
+.research-card a,
+a.text-primary-800,
+.publication-card a.publication-title,
+.publication-card a.publication-pdf {
+  color: #99430a;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+html.dark .prose a:not([aria-label="Anchor"]),
+html.dark .research-card a,
+html.dark a.text-primary-800,
+html.dark .publication-card a.publication-title,
+html.dark .publication-card a.publication-pdf {
+  color: #fdba74;
+}
+
+/* Hover: darker gold in light mode (user's choice; 1.9:1, hover-only), theme gold in dark mode */
+.prose a:not([aria-label="Anchor"]):hover,
+.research-card a:hover,
+a.text-primary-800:hover,
 .publication-card a:hover {
-  color: rgb(var(--color-primary-700));
+  color: #e3a002;
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
 
-html.dark .publication-card a,
-html.dark .publication-card a:visited {
-  color: rgb(var(--color-primary-400));
-}
-
+html.dark .prose a:not([aria-label="Anchor"]):hover,
+html.dark .research-card a:hover,
+html.dark a.text-primary-800:hover,
 html.dark .publication-card a:hover {
-  color: rgb(var(--color-primary-300));
+  color: rgb(var(--color-primary-400));
 }
 
 /* Contact page link styling */
@@ -372,39 +399,23 @@ html.dark .publication-card a:hover {
   max-width: none;
 }
 
-.email-link {
-  color: rgb(var(--color-primary-600));
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.14em;
-  transition: text-decoration-color 0.15s ease;
-}
-
-.email-link:hover {
-  text-decoration-color: rgb(var(--color-primary-600));
-}
-
-html.dark .email-link {
-  color: rgb(var(--color-primary-400));
-}
-
-html.dark .email-link:hover {
-  text-decoration-color: rgb(var(--color-primary-400));
-}
-
 /* Research highlighted text should match link color */
-.research-card strong,
-.publication-card strong {
-  color: rgb(var(--color-primary-600));
+.research-card strong {
+  color: rgb(var(--color-primary-800));
   font-weight: 600;
 }
 
-html.dark .research-card strong,
-html.dark .publication-card strong {
+html.dark .research-card strong {
   color: rgb(var(--color-primary-400));
 }
 
-/* All cards - light mode: page background color at 80% opacity */
+/* Lab members' names in author lists: bold, same color as the surrounding text */
+.publication-card strong {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* All cards: one subtle step (ΔL* ≈ 2) lighter than the page, so they read as blocks without standing out */
 html:not(.dark) .research-card,
 html:not(.dark) .publication-card,
 html:not(.dark) .contact-card,
@@ -413,7 +424,18 @@ html:not(.dark) .people-member,
 html:not(.dark) .news-card,
 html:not(.dark) .news-heading-card,
 html:not(.dark) .research-heading-card {
-  background-color: rgba(239, 230, 211, 0.6) !important;
+  background-color: #f3ecdd !important;
+}
+
+html.dark .research-card,
+html.dark .publication-card,
+html.dark .contact-card,
+html.dark .position-card,
+html.dark .people-member,
+html.dark .news-card,
+html.dark .news-heading-card,
+html.dark .research-heading-card {
+  background-color: #2b2b2a !important;
 }
 
 /* Remove margins from heading inside cards */
@@ -506,50 +528,13 @@ body.home-intro-complete .scroll-indicator {
   }
 }
 
-/* Leaflet map — Lange Lab marker */
-.lange-lab-marker {
-  background: none;
-  border: none;
+/* Contact page Google map — black-and-white; inverted to a dark map in dark mode */
+#lange-lab-map {
+  filter: grayscale(1);
 }
 
-.lange-lab-pin {
-  position: relative;
-  width: 12px;
-  height: 12px;
-  background: #c0392b;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
-}
-
-.lange-lab-label {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  background: rgba(255, 255, 255, 0.9);
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #262626;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-}
-
-.dark .lange-lab-label {
-  background: rgba(38, 38, 38, 0.9);
-  color: #f5f5f5;
-}
-
-.lange-lab-pin::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 5px solid transparent;
-  border-top-color: #c0392b;
+.dark #lange-lab-map {
+  filter: grayscale(1) invert(0.9) contrast(0.9);
 }
 
 /* Scroll-reveal animations (was previously injected by JS — now static so
@@ -570,4 +555,181 @@ body.home-intro-complete .scroll-indicator {
 [data-scroll-reveal].is-visible {
   opacity: 1;
   transform: translate(0);
+}
+
+/* Icon/contact links (People icons, contact Email/Bluesky): gold on hover in both themes.
+   Dark rule restores the templates' intended dark:hover:text-primary-400, which unlayered .people-member-link color overrode. */
+html:not(.dark) .contact-link:hover,
+html:not(.dark) .people-member-link:hover {
+  color: #e3a002;
+}
+
+html.dark .people-member-link:hover,
+html.dark .contact-link:hover {
+  color: rgb(var(--color-primary-400));
+}
+
+/* Join Us bullet lists: slight indent, wrapped lines align with the text, tight spacing, bullets in text color */
+.position-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.75rem;
+  list-style: disc;
+}
+
+.position-list li {
+  margin: 0.2rem 0;
+  padding-left: 0.25rem;
+}
+
+.position-list li::marker {
+  color: currentColor;
+}
+
+/* Photo captions: dark scrim behind the text so it reads on any photo
+   (the template's from-black/60 and text-white/80 classes aren't compiled by the theme) */
+.photo-caption {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 55%, rgba(0, 0, 0, 0) 100%);
+  padding-top: 2.5rem;
+}
+
+.photo-caption p {
+  color: #fff;
+}
+
+.photo-caption p + p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Touch screens have no hover, so show captions permanently there */
+@media (hover: none) {
+  .photo-caption {
+    opacity: 1;
+  }
+}
+
+/* Contact page: name/address and department cards side by side (equal height), stacked below 1024px */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Header: logo + full menu need ~1130px of viewport (with the page's side padding); below 1150px use the compact menu
+   instead of squeezing (brand text stacked vertically, menu items wrapping). Hooks in layouts/partials/header/basic.html */
+@media (max-width: 1149.98px) {
+  .header-desktop-nav {
+    display: none;
+  }
+
+  .header-mobile-nav {
+    display: flex;
+  }
+}
+
+/* Compact (☰) menu: a dropdown panel right under the button instead of the theme's full-page sheet.
+   .main-menu gets a z-index so the panel stays above page content (e.g. the homepage title card). */
+.main-menu {
+  position: relative;
+  z-index: 60;
+}
+
+.header-mobile-nav {
+  position: relative;
+}
+
+.header-mobile-nav [role="dialog"] {
+  position: absolute;
+  inset: auto;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: 15rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 6rem);
+  padding: 0.4rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(38, 38, 38, 0.08);
+  background: #f3ecdd;
+  box-shadow: 0 12px 32px rgba(38, 38, 38, 0.18), 0 2px 6px rgba(38, 38, 38, 0.08);
+  scrollbar-gutter: auto !important;
+  transform: translateY(-0.4rem);
+  transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+}
+
+.header-mobile-nav .peer:checked ~ [role="dialog"] {
+  transform: translateY(0);
+}
+
+html.dark .header-mobile-nav [role="dialog"] {
+  background: #2b2b2a;
+  border-color: rgba(239, 230, 211, 0.1);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Closed with ☰, Escape or a click outside (script in header/basic.html), so the sheet's own close button is hidden */
+.header-mobile-nav [role="dialog"] > label {
+  display: none;
+}
+
+.header-mobile-nav [role="dialog"] nav {
+  max-width: none;
+  margin: 0;
+}
+
+.header-mobile-nav [role="dialog"] nav > * {
+  margin: 0;
+  padding: 0;
+}
+
+.header-mobile-nav [role="dialog"] nav a {
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.65rem;
+  transition: background-color 0.15s ease;
+}
+
+.header-mobile-nav [role="dialog"] nav a:hover,
+.header-mobile-nav [role="dialog"] nav a[aria-current="page"] {
+  background-color: rgba(38, 38, 38, 0.06);
+}
+
+html.dark .header-mobile-nav [role="dialog"] nav a:hover,
+html.dark .header-mobile-nav [role="dialog"] nav a[aria-current="page"] {
+  background-color: rgba(239, 230, 211, 0.07);
+}
+
+/* Current page in the link color; hover in gold like other links (dark-mode span colors are forced with !important above) */
+.header-mobile-nav [role="dialog"] nav a[aria-current="page"] > span {
+  color: #99430a !important;
+  font-weight: 500 !important;
+}
+
+html.dark .header-mobile-nav [role="dialog"] nav a[aria-current="page"] > span {
+  color: #fdba74 !important;
+}
+
+.header-mobile-nav [role="dialog"] nav a:hover > span {
+  color: #e3a002 !important;
+}
+
+html.dark .header-mobile-nav [role="dialog"] nav a:hover > span {
+  color: rgb(var(--color-primary-400)) !important;
+}
+
+/* Search results link to a card's anchor (/people/#…, /publications/#…): briefly outline the card that was found */
+@keyframes search-target-flash {
+  0%, 60% { outline-color: #e3a002; }
+  100% { outline-color: transparent; }
+}
+
+.publication-card:target,
+.people-member:target {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  scroll-margin-top: 1.5rem;
+  animation: search-target-flash 2.5s ease-out;
 }

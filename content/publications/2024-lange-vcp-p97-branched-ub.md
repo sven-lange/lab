@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Nature Structural & Molecular Biology"
   doi = "10.1038/s41594-024-01354-y"
+  pdf = "/pdfs/2024-lange-vcp-p97-branched-ub.pdf"
 +++

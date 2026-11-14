@@ -13,14 +13,14 @@
 
 {{ $animation := "fade-left" }}
 
-<div class="publication-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="{{ $animation }}">
+<div id="{{ .Page.File.TranslationBaseName }}" class="publication-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="{{ $animation }}">
   <div class="publication-card-content">
     <div class="leading-relaxed text-neutral-800 dark:text-neutral-200">
       <span>{{ $authors | safeHTML }}</span>
       <span> </span>
       {{ if $doiURL }}
         <a
-          class="font-medium"
+          class="publication-title font-medium"
           href="{{ $doiURL | safeURL }}"
           target="_blank"
           rel="noopener noreferrer">{{ .Page.Title }}</a><span>.</span>
@@ -29,6 +29,9 @@
       {{ end }}
       {{ with .Page.Params.journal }}
         <span> </span><em>{{ . }}</em>
+      {{ end }}
+      {{ with .Page.Params.pdf }}
+        <span> · </span><a class="publication-pdf" href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer">PDF</a>
       {{ end }}
 
       {{ with .Page.Params.authorNotes }}

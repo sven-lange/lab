@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Nature Structural & Molecular Biology"
   doi = "10.1038/s41594-023-01192-4"
+  pdf = "/pdfs/2024-barnsby-greer-ube2a-ubr4.pdf"
 +++

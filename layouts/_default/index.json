@@ -23,4 +23,31 @@
     ) -}}
   {{- end -}}
 {{- end -}}
+{{- /* Lab members and publications are list-only entries (no standalone pages): index them with a link to their card */ -}}
+{{- range slice "people" "publications" -}}
+  {{- with site.GetPage . -}}
+    {{- $list := . -}}
+    {{- range .Pages -}}
+      {{- if not .Params.excludeFromSearch -}}
+        {{- $summary := .Params.role | default .Summary -}}
+        {{- $content := .Plain -}}
+        {{- if eq $list.Section "publications" -}}
+          {{- $authors := .Params.authorsDisplay | default "" | replaceRE `\[([^\]]*)\]\([^)]*\)` "$1" | replaceRE `[*#]` "" -}}
+          {{- $names := split $authors "," -}}
+          {{- $byline := cond (gt (len $names) 2) (printf "%s et al." (index $names 0 | strings.TrimSpace)) $authors -}}
+          {{- $summary = printf "%s · %s (%v)" $byline (.Params.journal | default "") (.Params.year | default "") -}}
+          {{- $content = printf "%s %s" $authors (.Params.doi | default "") -}}
+        {{- end -}}
+        {{- $index = $index | append (dict
+        "title" (.Title | safeJS)
+        "section" ($list.Title | safeJS)
+        "summary" ($summary | plainify | htmlUnescape | safeJS)
+        "content" ($content | safeJS)
+        "permalink" (printf "%s#%s" $list.RelPermalink .File.TranslationBaseName)
+        "type" .Type
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $index | jsonify -}}

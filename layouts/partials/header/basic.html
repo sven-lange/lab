@@ -82,10 +82,10 @@
   </div>
 
   <div class="flex items-center ms-auto">
-    <div class="hidden md:flex">
+    <div class="header-desktop-nav hidden md:flex">
       {{ partial "header/components/desktop-menu.html" . }}
     </div>
-    <div class="flex md:hidden">
+    <div class="header-mobile-nav flex md:hidden">
       {{ partial "header/components/mobile-menu.html" . }}
     </div>
   </div>
@@ -136,3 +136,21 @@
     })();
   </script>
 {{ end }}
+
+<script>
+  // Compact (☰) dropdown: mark the current page, and close it with Escape or a click outside
+  (function () {
+    var toggle = document.getElementById("mobile-menu-toggle");
+    var wrap = document.querySelector(".header-mobile-nav");
+    if (!toggle || !wrap) return;
+    wrap.querySelectorAll('[role="dialog"] nav a').forEach(function (a) {
+      if (a.pathname === window.location.pathname) a.setAttribute("aria-current", "page");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") toggle.checked = false;
+    });
+    document.addEventListener("click", function (e) {
+      if (toggle.checked && !wrap.contains(e.target)) toggle.checked = false;
+    });
+  })();
+</script>

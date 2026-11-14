@@ -47,7 +47,7 @@
         class="h-auto w-full object-cover transition duration-300 group-hover:scale-105">
     {{ end }}
     {{ if .Title }}
-      <figcaption class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
+      <figcaption class="photo-caption absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
         <p class="text-sm font-medium text-white">{{ .Title }}</p>
         {{ with .Params.description }}
           <p class="mt-1 text-xs text-white/80">{{ . }}</p>

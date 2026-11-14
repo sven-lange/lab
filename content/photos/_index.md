@@ -7,5 +7,12 @@ showDate = false
 showAuthor = false
 showReadingTime = false
 showSummary = false
+# Photo entries only feed the gallery on this page: no standalone pages, not in search/sitemap
+[[cascade]]
+  [cascade.build]
+    render = "never"
+    list = "local"
+  [cascade.target]
+    kind = "page"
 +++
 

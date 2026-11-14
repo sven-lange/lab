@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Cell Reports"
   doi = "10.1016/j.celrep.2022.111168"
+  pdf = "/pdfs/2022-millrine-ufsp1.pdf"
 +++

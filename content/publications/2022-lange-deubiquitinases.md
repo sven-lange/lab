@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Molecular Cell"
   doi = "10.1016/j.molcel.2021.10.027"
+  pdf = "/pdfs/2022-lange-deubiquitinases.pdf"
 +++

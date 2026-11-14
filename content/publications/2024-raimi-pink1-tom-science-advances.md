@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Science Advances"
   doi = "10.1126/sciadv.adn7191"
+  pdf = "/pdfs/2024-raimi-pink1-tom-science-advances.pdf"
 +++

@@ -16,4 +16,5 @@ summary = ""
   authorNotes = ""
   journal = "Science"
   doi = "10.1126/science.aei5957"
+  pdf = "/pdfs/2026-zhou-TZ-science.pdf"
 +++
