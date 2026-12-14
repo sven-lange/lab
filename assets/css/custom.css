@@ -506,8 +506,9 @@ html.dark {
   max-width: none;
 }
 
-/* Research highlighted text: bold in the text color on a gold marker band (lower part of each line) */
-.research-card strong {
+/* Highlighted text in Research and Join Us cards: bold in the text color on a gold marker band (lower part of each line) */
+.research-card strong,
+.position-card strong {
   color: inherit;
   font-weight: 600;
   background: linear-gradient(transparent var(--accent-band-start), var(--accent-band) var(--accent-band-start));

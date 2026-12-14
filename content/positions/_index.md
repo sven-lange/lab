@@ -18,7 +18,7 @@ showSummary = true
 <div class="position-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
   <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Current Openings</h3>
   <p class="mt-2 text-neutral-700 dark:text-neutral-300">
-  We are always interested in motivated and talented people, even if there is currently no position advertised. <br>
+  We are <strong>always interested in motivated and talented people</strong>, even if there is currently no position advertised. <br>
   </p>
 </div>
 
@@ -38,8 +38,8 @@ showSummary = true
 <div class="position-card rounded-2xl bg-white/80 p-6 shadow-sm backdrop-blur-sm dark:bg-neutral-900/45" data-scroll-reveal="fade-left">
   <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Postdoctoral Fellows</h3>
   <p class="mt-2 text-neutral-700 dark:text-neutral-300">
-    Applicants must have a Ph.D. in cell biology, biochemistry, biophysics, or a related field.<br><br>
-    Please {{< email email="sml4006@med.cornell.edu" text="send" >}} an email with:
+    Applicants should have recently completed a Ph.D. in cell biology, biochemistry, biophysics, or a related field, or expect to graduate soon.<br><br>
+    Please {{< email email="sml4006@med.cornell.edu" text="send an email" >}} with:
   </p>
   <ul class="position-list text-neutral-700 dark:text-neutral-300">
     <li>A current curriculum vitae.</li>
