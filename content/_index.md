@@ -19,9 +19,19 @@ showBreadcrumbs = false
 <div class="mt-5 space-y-4">
 
 <div class="news-card rounded-2xl p-5 shadow-sm backdrop-blur-sm" data-scroll-reveal="fade-left">
+  <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">December 2026</h3>
+  <ul class="mt-2 list-inside list-disc space-y-1 text-neutral-900 dark:text-neutral-100">
+    <li>A Lange Lab project has been selected for funding by the <a href="https://ai.weill.cornell.edu/faimi-fellowship-program" target="_blank" rel="noopener noreferrer">Dean's AI to Advance Medicine Initiative Fellowship Program</a> (FAIMI) at Weill Cornell Medicine!</li>
+  </ul>
+</div>
+</div>
+
+<div class="mt-5 space-y-4">
+
+<div class="news-card rounded-2xl p-5 shadow-sm backdrop-blur-sm" data-scroll-reveal="fade-left">
   <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">September 2026</h3>
   <ul class="mt-2 list-inside list-disc space-y-1 text-neutral-900 dark:text-neutral-100">
-    <li>The Lange Lab has officially opened its doors at Weill Cornell Medicine's Department of Biochemistry and Biophysics!</li>
+    <li>The Lange Lab has officially opened its doors at Weill Cornell Medicine's <a href="https://biochem.weill.cornell.edu/" target="_blank" rel="noopener noreferrer">Department of Biochemistry and Biophysics</a>!</li>
   </ul>
 </div>
 </div>
@@ -42,7 +52,7 @@ showBreadcrumbs = false
   <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">July 2026</h3>
   <ul class="mt-2 list-inside list-disc space-y-1 text-neutral-900 dark:text-neutral-100">
     <li>The Lange Lab website is now live.</li>
-    <li>Open positions and first project-specific updates coming soon.</li>
+    <li><a href="/join-us/">Open positions</a> and first project-specific updates coming soon.</li>
   </ul>
 </div>
 

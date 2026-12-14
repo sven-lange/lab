@@ -35,11 +35,56 @@
       <div class="mt-5">{{ . }}</div>
     {{ end }}
 
-    {{ $synergyImg := resources.Get "img/synergy.png" }}
+    {{ $synergyImg := resources.Get "img/synergy.webp" }}
     {{ if $synergyImg }}
       <div class="mt-10 flex justify-center" data-scroll-reveal="fade-left">
-        <img src="{{ $synergyImg.RelPermalink }}" alt="Diagram of the lab's three interlocking research areas: structural biophysics, ubiquitin biochemistry, and membrane trafficking" style="max-width: 50%;">
+        <img src="{{ $synergyImg.RelPermalink }}" width="1400" height="1231" loading="lazy" decoding="async" alt="Diagram of the lab's three interlocking research areas: structural biophysics, ubiquitin biochemistry, and membrane trafficking" style="max-width: 50%; height: auto;">
       </div>
     {{ end }}
   </article>
+
+  {{/* Figure zoom: the theme's image zoom (medium-zoom) enlarges only the image. This shows the figure's legend
+       under the enlarged image and removes it again when the zoom closes. Styles: .research-zoom-caption in custom.css. */}}
+  <script>
+    (function () {
+      var caption = null;
+
+      function removeCaption() {
+        if (caption) {
+          caption.remove();
+          caption = null;
+        }
+      }
+
+      document.querySelectorAll('.research-figure img').forEach(function (img) {
+        var legend = img.closest('figure').querySelector('figcaption');
+        if (!legend) return;
+
+        img.addEventListener('medium-zoom:opened', function () {
+          var zoomed = document.querySelector('.medium-zoom-image--opened');
+          if (!zoomed) return;
+          var box = zoomed.getBoundingClientRect();
+          var gap = 8;
+          removeCaption();
+          caption = document.createElement('div');
+          caption.className = 'research-zoom-caption';
+          caption.innerHTML = legend.innerHTML;
+          caption.style.left = box.left + 'px';
+          caption.style.width = box.width + 'px';
+          caption.style.top = (box.bottom + gap) + 'px';
+          caption.style.maxHeight = Math.max(0, window.innerHeight - box.bottom - 2 * gap) + 'px';
+          caption.addEventListener('click', function () {
+            var overlay = document.querySelector('.medium-zoom-overlay');
+            if (overlay) overlay.click();
+          });
+          document.body.appendChild(caption);
+          requestAnimationFrame(function () {
+            if (caption) caption.classList.add('is-visible');
+          });
+        });
+
+        img.addEventListener('medium-zoom:close', removeCaption);
+      });
+    })();
+  </script>
 {{ end }}

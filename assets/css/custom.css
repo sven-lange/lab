@@ -129,14 +129,14 @@ body.home-intro-complete #hero-content > div:first-child {
 }
 
 html.dark #home-news h2 {
-  color: rgb(var(--color-neutral)) !important;
+  color: rgb(var(--dark-text)) !important;
 }
 
 html.dark #home-news,
 html.dark #home-news p,
 html.dark #home-news li,
 html.dark #home-news span {
-  color: rgb(var(--color-neutral));
+  color: rgb(var(--dark-text));
 }
 
 #home-news {
@@ -215,13 +215,40 @@ body.home-intro-complete #home-news {
 }
 
 /* Elegant dark mode palette override (cool slate tone) */
+/* Dark-mode text and icon color: white. --color-neutral (beige) is also the light-mode page color,
+   so dark-mode text uses its own token instead of that one. */
+:root {
+  --dark-text: 255, 255, 255;
+}
+
+/* Accent: gold, used as decoration only so text keeps its full contrast in both modes. Links get a gold
+   underline (--accent), highlighted phrases a gold marker band (--accent-band), hovered links a softer band
+   (--accent-hover). Gold as a text color is unreadable on the light beige (1.5:1), hence this approach.
+   Light mode uses a slightly deeper gold for the thin underline, and its marker band sits behind the lower
+   part of the text (dark text on it is about 10:1). In dark mode the marker band has the same position and the
+   gold at 50% (user's choice after comparing 40% to 100%); the lower half of the white text sits on it at
+   about 4.5:1. --accent-band-start sets where the band begins. */
+:root {
+  --accent: #f5ab00;
+  --accent-band: rgba(253, 183, 20, 0.6);
+  --accent-band-start: 56%;
+  --accent-hover: rgba(253, 183, 20, 0.35);
+}
+
+html.dark {
+  --accent: #fdb714;
+  --accent-band: rgba(253, 183, 20, 0.5);
+  --accent-band-start: 56%;
+  --accent-hover: rgba(253, 183, 20, 0.35);
+}
+
 /* Landing page title color */
 .home-landing-title {
   color: #262626;
 }
 
 html.dark .home-landing-title {
-  color: rgb(var(--color-neutral)) !important;
+  color: rgb(var(--dark-text)) !important;
 }
 
 html:not(.dark) body {
@@ -231,7 +258,38 @@ html:not(.dark) body {
 
 html.dark body {
   background-color: #262626 !important;
-  color: rgb(var(--color-neutral)) !important;
+  color: rgb(var(--dark-text)) !important;
+}
+
+/* macOS draws light text on a dark background heavier with its default font smoothing, so dark mode looked
+   bolder than light mode (same font and weight). Grayscale antialiasing in dark mode evens that out;
+   it is inherited by all text and has no effect on Windows or iOS. */
+html.dark body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Standard dark-mode text is white on every page, not only in the homepage cards. Templates and theme color
+   headings and body copy with the utilities dark:text-neutral (beige) and dark:text-neutral-100/200/300
+   (off-white to light grey), and Markdown content with the prose palette; all of these map to --dark-text.
+   Deliberately muted text (neutral-400/500: footer, small labels) stays grey; links keep their own colors. */
+html.dark .dark\:text-neutral,
+html.dark .dark\:text-neutral-100,
+html.dark .dark\:text-neutral-200,
+html.dark .dark\:text-neutral-300 {
+  color: rgb(var(--dark-text));
+}
+
+html.dark .dark\:prose-invert {
+  --tw-prose-body: rgb(var(--dark-text));
+  --tw-prose-headings: rgb(var(--dark-text));
+  --tw-prose-bold: rgb(var(--dark-text));
+}
+
+/* Keeps the gold hover of elements that carry dark:hover:text-primary-400 (scroll-to-top arrow, search and
+   appearance buttons), which the unlayered color rule above would otherwise replace */
+html.dark .dark\:hover\:text-primary-400:hover {
+  color: rgb(var(--color-primary-400));
 }
 
 html.dark .main-menu > div > a > span:not(.sr-only):not(.logo),
@@ -240,7 +298,7 @@ html.dark .main-menu > a,
 html.dark .main-menu button,
 html.dark .main-menu label,
 html.dark .main-menu .bf-icon-color-hover {
-  color: rgb(var(--color-neutral)) !important;
+  color: rgb(var(--dark-text)) !important;
 }
 
 html.dark .dark\:bg-neutral-800,
@@ -296,7 +354,7 @@ html.dark .people-member-photo {
 
 html.dark .people-member-photo-fallback {
   background: rgba(38, 38, 38, 0.92);
-  color: rgb(var(--color-neutral));
+  color: rgb(var(--dark-text));
 }
 
 .people-member-link {
@@ -308,7 +366,7 @@ html.dark .people-member-photo-fallback {
 html.dark .people-member-link {
   border-color: rgba(239, 230, 211, 0.3);
   background: rgba(38, 38, 38, 0.92);
-  color: rgb(var(--color-neutral));
+  color: rgb(var(--dark-text));
 }
 
 /* Theme email chips used in author/metadata blocks */
@@ -321,7 +379,7 @@ html.dark .people-member-link {
 html.dark .email-link.m-1.rounded {
   border-color: rgba(239, 230, 211, 0.3);
   background: #262626 !important;
-  color: #efe6d3 !important;
+  color: rgb(var(--dark-text)) !important;
 }
 
 .email-link.m-1.rounded:hover {
@@ -346,42 +404,89 @@ html.dark .email-link.m-1.rounded:hover {
   font-weight: 500;
 }
 
-/* Uniform text-link style (from the publication titles): regular weight, no underline;
-   light #99430a (5.7:1 on cards), dark peach #fdba74 (9:1); hover -> gold + underline.
+/* Uniform text-link style in both modes: text keeps the surrounding text color at regular weight and is marked
+   by a gold underline (--accent). Hover adds a soft gold band behind the link.
    a.text-primary-800 = inline-styled links outside .prose (e.g. Photos fallback); theme heading anchors (#) keep their faint style. */
 .prose a:not([aria-label="Anchor"]),
 .research-card a,
 a.text-primary-800,
 .publication-card a.publication-title,
 .publication-card a.publication-pdf {
-  color: #99430a;
+  color: inherit;
   font-weight: 400;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
 }
 
-html.dark .prose a:not([aria-label="Anchor"]),
-html.dark .research-card a,
-html.dark a.text-primary-800,
-html.dark .publication-card a.publication-title,
-html.dark .publication-card a.publication-pdf {
-  color: #fdba74;
-}
-
-/* Hover: darker gold in light mode (user's choice; 1.9:1, hover-only), theme gold in dark mode */
+/* Hover: soft gold band behind the link; the plain author-name links in publications also get the gold underline */
 .prose a:not([aria-label="Anchor"]):hover,
 .research-card a:hover,
 a.text-primary-800:hover,
 .publication-card a:hover {
-  color: #e3a002;
+  color: inherit;
+  background-color: var(--accent-hover);
+  border-radius: 2px;
   text-decoration: underline;
-  text-underline-offset: 0.14em;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
 }
 
-html.dark .prose a:not([aria-label="Anchor"]):hover,
-html.dark .research-card a:hover,
-html.dark a.text-primary-800:hover,
-html.dark .publication-card a:hover {
-  color: rgb(var(--color-primary-400));
+/* Link type markers: a small icon after text links that leave the site (box with arrow), open a PDF (page) or
+   start an email (envelope). Internal links get none. Applies to the same text links as the uniform link style
+   above; icon chips, Contact links and buttons are not included (they have their own icons). The publications' "PDF"
+   links get the page icon too (user's choice).
+   The icon is a background image in the link's right padding, not an ::after element: padding cannot wrap away from
+   the last word, so the icon never lands alone on the next line. It is small and raised like a superscript (user's choice). Being an image it cannot take the text color,
+   hence one set of icons per mode (dark grey strokes for light mode, white for dark mode). */
+:root {
+  --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23383838' stroke-opacity='0.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4l-9 9'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
+  --icon-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23383838' stroke-opacity='0.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6'/%3E%3Cpath d='M9 17h6'/%3E%3C/svg%3E");
+  --icon-email: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23383838' stroke-opacity='0.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z'/%3E%3Cpath d='M3.5 7.5l8.5 6 8.5-6'/%3E%3C/svg%3E");
+}
+
+html.dark {
+  --icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6'/%3E%3Cpath d='M20 4l-9 9'/%3E%3Cpath d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
+  --icon-pdf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6'/%3E%3Cpath d='M9 17h6'/%3E%3C/svg%3E");
+  --icon-email: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-opacity='0.85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z'/%3E%3Cpath d='M3.5 7.5l8.5 6 8.5-6'/%3E%3C/svg%3E");
+}
+
+:is(.prose a:not([aria-label="Anchor"]), .research-card a, a.text-primary-800, .publication-card a.publication-title)[href^="http"],
+:is(.prose a:not([aria-label="Anchor"]), .research-card a, a.text-primary-800, .publication-card a.publication-pdf)[href$=".pdf"],
+:is(.prose a:not([aria-label="Anchor"]), .research-card a, a.text-primary-800):is(.email-link, [href^="mailto:"]) {
+  padding-right: 0.8em;
+  background-repeat: no-repeat;
+  background-position: right 0 top 0.12em;
+  background-size: 0.62em 0.62em;
+}
+
+:is(.prose a:not([aria-label="Anchor"]), .research-card a, a.text-primary-800, .publication-card a.publication-title)[href^="http"] {
+  background-image: var(--icon-external);
+}
+
+:is(.prose a:not([aria-label="Anchor"]), .research-card a, a.text-primary-800, .publication-card a.publication-pdf)[href$=".pdf"] {
+  background-image: var(--icon-pdf);
+}
+
+:is(.prose a:not([aria-label="Anchor"]), .research-card a, a.text-primary-800):is(.email-link, [href^="mailto:"]) {
+  background-image: var(--icon-email);
+}
+
+/* Homepage hero link (logo + title, goes to Research) is a special case: no underline until it is hovered, then
+   only the gold underline under the title and no band. Selected by its template class inside #hero-content. */
+#hero-content a.no-underline,
+#hero-content a.no-underline:hover {
+  background-color: transparent;
+  text-decoration: none;
+}
+
+#hero-content a.no-underline:hover .home-landing-title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
 }
 
 /* Contact page link styling */
@@ -392,27 +497,86 @@ html.dark .publication-card a:hover {
 
 .contact-link:hover {
   text-decoration: underline;
-  text-underline-offset: 0.14em;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
 }
 
 .contact-card {
   max-width: none;
 }
 
-/* Research highlighted text should match link color */
+/* Research highlighted text: bold in the text color on a gold marker band (lower part of each line) */
 .research-card strong {
-  color: rgb(var(--color-primary-800));
+  color: inherit;
+  font-weight: 600;
+  background: linear-gradient(transparent var(--accent-band-start), var(--accent-band) var(--accent-band-start));
+  padding: 0 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Research figures (content/research/_index.md): full card width with a short legend below. The artwork has dark
+   labels on a transparent background, so it sits on a white panel in both modes (needed in dark mode; user's choice in light).
+   Clicking a figure enlarges it in place via the theme's image zoom (medium-zoom, applied to every img without .nozoom).
+   The zoom shows a copy of the img appended to <body>, so the panel styles are on the img's own class
+   (.research-figure-img), not on a descendant selector, or the enlarged copy would lose its white background. */
+.research-figure {
+  margin: 1.5rem 0 0;
+}
+
+.research-figure-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.75rem;
+}
+
+.research-figure figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.research-figure-title {
   font-weight: 600;
 }
 
-html.dark .research-card strong {
-  color: rgb(var(--color-primary-400));
+/* Legend shown under an enlarged figure (added and positioned by the script in layouts/research/list.html):
+   a white panel like the figure's, so it reads on the dimmed page in both modes. If it does not fit below the
+   figure (small or landscape phones) it scrolls inside its own box; clicking it closes the zoom. */
+.research-zoom-caption {
+  position: fixed;
+  z-index: 100;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #262626;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-/* Lab members' names in author lists: bold, same color as the surrounding text */
+.research-zoom-caption.is-visible {
+  opacity: 1;
+}
+
+/* Lab members' names in author lists: bold, same color as the surrounding text, on the same gold marker band
+   as the highlighted phrases on the Research page */
 .publication-card strong {
   color: inherit;
   font-weight: 700;
+  background: linear-gradient(transparent var(--accent-band-start), var(--accent-band) var(--accent-band-start));
+  padding: 0 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* All cards: one subtle step (ΔL* ≈ 2) lighter than the page, so they read as blocks without standing out */
@@ -557,16 +721,24 @@ body.home-intro-complete .scroll-indicator {
   transform: translate(0);
 }
 
-/* Icon/contact links (People icons, contact Email/Bluesky): gold on hover in both themes.
-   Dark rule restores the templates' intended dark:hover:text-primary-400, which unlayered .people-member-link color overrode. */
-html:not(.dark) .contact-link:hover,
-html:not(.dark) .people-member-link:hover {
-  color: #e3a002;
+/* Icon chips (People): on hover the chip fills with the accent gold and the icon turns dark for contrast, in both themes.
+   Contact Email/Bluesky links keep their text color on hover; their hover underline (see .contact-link:hover) is gold.
+   These come late and with html(.dark) prefixes so they win over the earlier hover-color rules. */
+html:not(.dark) .people-member-link:hover,
+html.dark .people-member-link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #262626;
 }
 
-html.dark .people-member-link:hover,
+html:not(.dark) .contact-link:hover {
+  color: inherit;
+}
+
+/* Dark mode: Email/Bluesky (icon and label) are white like other standard text; their container sets a muted grey */
+html.dark .contact-link,
 html.dark .contact-link:hover {
-  color: rgb(var(--color-primary-400));
+  color: rgb(var(--dark-text));
 }
 
 /* Join Us bullet lists: slight indent, wrapped lines align with the text, tight spacing, bullets in text color */
@@ -702,22 +874,22 @@ html.dark .header-mobile-nav [role="dialog"] nav a[aria-current="page"] {
   background-color: rgba(239, 230, 211, 0.07);
 }
 
-/* Current page in the link color; hover in gold like other links (dark-mode span colors are forced with !important above) */
+/* Current page and hovered item: gold underline like other links, text color unchanged (current page also slightly bolder) */
+.header-mobile-nav [role="dialog"] nav a[aria-current="page"] > span,
+.header-mobile-nav [role="dialog"] nav a:hover > span {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
 .header-mobile-nav [role="dialog"] nav a[aria-current="page"] > span {
-  color: #99430a !important;
   font-weight: 500 !important;
 }
 
-html.dark .header-mobile-nav [role="dialog"] nav a[aria-current="page"] > span {
-  color: #fdba74 !important;
-}
-
-.header-mobile-nav [role="dialog"] nav a:hover > span {
-  color: #e3a002 !important;
-}
-
-html.dark .header-mobile-nav [role="dialog"] nav a:hover > span {
-  color: rgb(var(--color-primary-400)) !important;
+/* Light mode: keep the hovered item's text color (the theme would turn it orange); dark-mode spans are already forced above */
+html:not(.dark) .header-mobile-nav [role="dialog"] nav a:hover > span {
+  color: rgb(var(--color-neutral-700)) !important;
 }
 
 /* Search results link to a card's anchor (/people/#…, /publications/#…): briefly outline the card that was found */

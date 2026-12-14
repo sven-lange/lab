@@ -1,10 +1,10 @@
-{{ $iconVersion := "20260615-3" }}
+{{ $iconVersion := "20261214-4" }}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon_b.png" | relURL }}?v={{ $iconVersion }}" media="(prefers-color-scheme: light)">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon_w.png" | relURL }}?v={{ $iconVersion }}" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32_b.png" | relURL }}?v={{ $iconVersion }}" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32_w.png" | relURL }}?v={{ $iconVersion }}" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16_b.png" | relURL }}?v={{ $iconVersion }}" media="(prefers-color-scheme: light)">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16_w.png" | relURL }}?v={{ $iconVersion }}" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32_b.png" | relURL }}?v={{ $iconVersion }}">
-<link rel="shortcut icon" href="{{ "favicon-32x32_b.png" | relURL }}?v={{ $iconVersion }}">
+{{/* Tab icon. Chrome and Firefox use favicon.svg, which switches between the light (_b) and dark (_w) artwork
+     by itself via prefers-color-scheme. The earlier per-scheme PNG links (media="(prefers-color-scheme: ...)" on
+     <link rel="icon">) did not work: Firefox and Safari ignore that attribute, so dark tabs got the dark icon.
+     Safari cannot switch and uses favicon.ico (the _b artwork). */}}
+<link rel="icon" href="{{ "favicon.ico" | relURL }}?v={{ $iconVersion }}" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}?v={{ $iconVersion }}">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
