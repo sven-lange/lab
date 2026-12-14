@@ -9,6 +9,7 @@ defaultContentLanguage = "en"
 # pluralizeListTitles = "true" # hugo function useful for non-english languages, find out more in  https://gohugo.io/getting-started/configuration/#pluralizelisttitles
 
 enableRobotsTXT = true
+enableGitInfo = true # sitemap/structured-data lastmod from each file's last Git commit (CI needs full history)
 summaryLength = 0
 
 buildDrafts = false

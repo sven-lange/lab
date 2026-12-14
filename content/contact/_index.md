@@ -8,4 +8,4 @@ showReadingTime = false
 showTableOfContents = false
 +++
 
-We welcome inquiries from [prospective students, postdocs](/positions/) and collaborators.
+We welcome inquiries from [prospective students, postdocs](/join-us/) and collaborators.
