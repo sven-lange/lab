@@ -23,12 +23,13 @@
           class="publication-title font-medium"
           href="{{ $doiURL | safeURL }}"
           target="_blank"
-          rel="noopener noreferrer">{{ .Page.Title }}</a><span>.</span>
+          rel="noopener noreferrer">{{ .Page.Title }}</a>
       {{ else }}
-        <span class="font-medium text-neutral-900 dark:text-neutral-100">{{ .Page.Title }}</span><span>.</span>
+        <span class="font-medium text-neutral-900 dark:text-neutral-100">{{ .Page.Title }}</span>
       {{ end }}
+      {{/* Title, journal and PDF are separated by a centred dot; each separator belongs to the item it precedes */}}
       {{ with .Page.Params.journal }}
-        <span> </span><em>{{ . }}</em>
+        <span> · </span><em>{{ . }}</em>
       {{ end }}
       {{ with .Page.Params.pdf }}
         <span> · </span><a class="publication-pdf" href="{{ . | relURL }}" target="_blank" rel="noopener noreferrer">PDF</a>
