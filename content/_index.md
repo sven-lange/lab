@@ -41,7 +41,7 @@ showBreadcrumbs = false
 <div class="news-card rounded-2xl p-5 shadow-sm backdrop-blur-sm" data-scroll-reveal="fade-left">
   <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">August 2026</h3>
   <ul class="mt-2 list-inside list-disc space-y-1 text-neutral-900 dark:text-neutral-100">
-    <li>We are grateful to the <a href="https://www.sfi.org.bm/" target="_blank">Simons Foundation International</a> for awarding a Simons Empire Faculty Fellowship that will support the Lange Lab over the next 3 years!</li>
+    <li>We are grateful to the <a href="https://www.sfi.org.bm/" target="_blank">Simons Foundation International</a> for awarding a <a href="https://news.weill.cornell.edu/news/2026/11/weill-cornell-faculty-awarded-simons-empire-faculty-fellowships" target="_blank" rel="noopener noreferrer">Simons Empire Faculty Fellowship</a> that will support the Lange Lab over the next 3 years!</li>
   </ul>
 </div>
 </div>
