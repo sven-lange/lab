@@ -2,7 +2,7 @@
 title = "Mechanisms of Ubiquitin-Mediated Transport"
 date = '2026-04-16T18:10:00-04:00'
 draft = false
-description = "Lange Lab: Mechanisms of Ubiquitin-Mediated Transport"
+description = "The Lange Lab at Weill Cornell Medicine studies how ubiquitin signals direct protein transport between cellular compartments."
 showAuthor = false
 showDate = false
 showReadingTime = false
@@ -21,7 +21,7 @@ showBreadcrumbs = false
 <div class="news-card rounded-2xl p-5 shadow-sm backdrop-blur-sm" data-scroll-reveal="fade-left">
   <h3 class="text-lg font-bold text-neutral-900 dark:text-neutral-100">December 2026</h3>
   <ul class="mt-2 list-inside list-disc space-y-1 text-neutral-900 dark:text-neutral-100">
-    <li>A Lange Lab project has been selected for funding by the <a href="https://ai.weill.cornell.edu/faimi-fellowship-program" target="_blank" rel="noopener noreferrer">Dean's AI to Advance Medicine Initiative Fellowship Program</a> (FAIMI) at Weill Cornell Medicine!</li>
+    <li>We're excited to announce that the Lange Lab has received a <a href="https://ai.weill.cornell.edu/faimi-fellowship-program" target="_blank" rel="noopener noreferrer">FAIMI Fellowship</a> grant from the Dean's AI to Advance Medicine Initiative at Weill Cornell Medicine!</li>
   </ul>
 </div>
 </div>

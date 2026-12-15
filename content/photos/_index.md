@@ -2,7 +2,7 @@
 title = "Photos"
 date = '2026-04-16T18:10:00-04:00'
 draft = false
-description = "Photo Gallery"
+description = "Photos from the Lange Lab at Weill Cornell Medicine: lab life, events and milestones."
 showDate = false
 showAuthor = false
 showReadingTime = false

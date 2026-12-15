@@ -252,7 +252,7 @@ html.dark .home-landing-title {
 }
 
 html:not(.dark) body {
-  background-color: #efe6d3 !important;
+  background-color: #eceae6 !important;
   color: #262626 !important;
 }
 
@@ -343,7 +343,7 @@ html.dark .dark\:to-neutral-800 {
 }
 
 html.dark .people-member-photo {
-  border-color: rgba(239, 230, 211, 0.25);
+  border-color: rgba(236, 234, 230, 0.25);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
 }
 
@@ -359,12 +359,12 @@ html.dark .people-member-photo-fallback {
 
 .people-member-link {
   border: 1px solid rgba(38, 38, 38, 0.2);
-  background: rgba(239, 230, 211, 0.9);
+  background: rgba(236, 234, 230, 0.9);
   color: #262626;
 }
 
 html.dark .people-member-link {
-  border-color: rgba(239, 230, 211, 0.3);
+  border-color: rgba(236, 234, 230, 0.3);
   background: rgba(38, 38, 38, 0.92);
   color: rgb(var(--dark-text));
 }
@@ -372,19 +372,19 @@ html.dark .people-member-link {
 /* Theme email chips used in author/metadata blocks */
 .email-link.m-1.rounded {
   border: 1px solid rgba(38, 38, 38, 0.2);
-  background: #efe6d3 !important;
+  background: #eceae6 !important;
   color: #262626 !important;
 }
 
 html.dark .email-link.m-1.rounded {
-  border-color: rgba(239, 230, 211, 0.3);
+  border-color: rgba(236, 234, 230, 0.3);
   background: #262626 !important;
   color: rgb(var(--dark-text)) !important;
 }
 
 .email-link.m-1.rounded:hover {
   background: #f15a24 !important;
-  color: #efe6d3 !important;
+  color: #eceae6 !important;
 }
 
 html.dark .email-link.m-1.rounded:hover {
@@ -517,8 +517,9 @@ html.dark {
   box-decoration-break: clone;
 }
 
-/* Research figures (content/research/_index.md): full card width with a short legend below. The artwork has dark
-   labels on a transparent background, so it sits on a white panel in both modes (needed in dark mode; user's choice in light).
+/* Research figures (content/research/_index.md): full card width with a short legend below. Each figure has two
+   versions, both with a transparent background: --light (dark labels, on a white panel) is shown in light mode and
+   --dark (white labels, on a panel in the dark card color) in dark mode.
    Clicking a figure enlarges it in place via the theme's image zoom (medium-zoom, applied to every img without .nozoom).
    The zoom shows a copy of the img appended to <body>, so the panel styles are on the img's own class
    (.research-figure-img), not on a descendant selector, or the enlarged copy would lose its white background. */
@@ -535,6 +536,15 @@ html.dark {
   padding: 0.75rem;
 }
 
+.research-figure-img--dark {
+  background: #2b2b2a;
+}
+
+html.dark .research-figure-img--light,
+html:not(.dark) .research-figure-img--dark {
+  display: none;
+}
+
 .research-figure figcaption {
   margin-top: 0.75rem;
   font-size: 0.875rem;
@@ -546,7 +556,7 @@ html.dark {
 }
 
 /* Legend shown under an enlarged figure (added and positioned by the script in layouts/research/list.html):
-   a white panel like the figure's, so it reads on the dimmed page in both modes. If it does not fit below the
+   a panel like the figure's (white in light mode, dark card color in dark mode). If it does not fit below the
    figure (small or landscape phones) it scrolls inside its own box; clicking it closes the zoom. */
 .research-zoom-caption {
   position: fixed;
@@ -569,6 +579,11 @@ html.dark {
   opacity: 1;
 }
 
+html.dark .research-zoom-caption {
+  background: #2b2b2a;
+  color: rgb(var(--dark-text));
+}
+
 /* Lab members' names in author lists: bold, same color as the surrounding text, on the same gold marker band
    as the highlighted phrases on the Research page */
 .publication-card strong {
@@ -589,7 +604,7 @@ html:not(.dark) .people-member,
 html:not(.dark) .news-card,
 html:not(.dark) .news-heading-card,
 html:not(.dark) .research-heading-card {
-  background-color: #f3ecdd !important;
+  background-color: #f6f5f2 !important;
 }
 
 html.dark .research-card,
@@ -612,7 +627,7 @@ html.dark .research-heading-card {
 
 /* Hero card - light mode: page background at 60% */
 html:not(.dark) #hero-content > div:first-child {
-  background-color: rgba(239, 230, 211, 0.6) !important;
+  background-color: rgba(236, 234, 230, 0.6) !important;
 }
 
 /* Card shadows - light mode has subtle shadow, dark mode needs lighter shadow */
@@ -827,7 +842,7 @@ html.dark .contact-link:hover {
   padding: 0.4rem;
   border-radius: 1rem;
   border: 1px solid rgba(38, 38, 38, 0.08);
-  background: #f3ecdd;
+  background: #f6f5f2;
   box-shadow: 0 12px 32px rgba(38, 38, 38, 0.18), 0 2px 6px rgba(38, 38, 38, 0.08);
   scrollbar-gutter: auto !important;
   transform: translateY(-0.4rem);
@@ -840,7 +855,7 @@ html.dark .contact-link:hover {
 
 html.dark .header-mobile-nav [role="dialog"] {
   background: #2b2b2a;
-  border-color: rgba(239, 230, 211, 0.1);
+  border-color: rgba(236, 234, 230, 0.1);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 
@@ -872,7 +887,7 @@ html.dark .header-mobile-nav [role="dialog"] {
 
 html.dark .header-mobile-nav [role="dialog"] nav a:hover,
 html.dark .header-mobile-nav [role="dialog"] nav a[aria-current="page"] {
-  background-color: rgba(239, 230, 211, 0.07);
+  background-color: rgba(236, 234, 230, 0.07);
 }
 
 /* Current page and hovered item: gold underline like other links, text color unchanged (current page also slightly bolder) */
@@ -891,6 +906,35 @@ html.dark .header-mobile-nav [role="dialog"] nav a[aria-current="page"] {
 /* Light mode: keep the hovered item's text color (the theme would turn it orange); dark-mode spans are already forced above */
 html:not(.dark) .header-mobile-nav [role="dialog"] nav a:hover > span {
   color: rgb(var(--color-neutral-700)) !important;
+}
+
+/* Header and scroll-to-top hover, same in both modes, with gold as decoration like the rest of the site (replaces
+   the theme's orange hover in light mode and the gold/absent hover in dark mode):
+   - desktop menu items keep their text color and get the gold underline;
+   - the search and appearance buttons and the scroll-to-top arrow become a gold disc with a dark icon,
+     like the People icon chips. The disc around the two header buttons is a box-shadow, so nothing shifts. */
+.header-desktop-nav nav a.bf-icon-color-hover:hover {
+  color: inherit;
+}
+
+.header-desktop-nav nav a:hover > span {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.main-menu #search-button:hover,
+.main-menu #appearance-switcher:hover {
+  color: #262626 !important;
+  background: var(--accent);
+  border-radius: 9999px;
+  box-shadow: 0 0 0 0.4em var(--accent);
+}
+
+#scroll-to-top a:hover {
+  color: #262626;
+  background: var(--accent);
 }
 
 /* Search results link to a card's anchor (/people/#…, /publications/#…): briefly outline the card that was found */

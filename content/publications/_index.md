@@ -2,7 +2,7 @@
 title = "Publications"
 date = '2026-04-16T18:10:00-04:00'
 draft = false
-description = "Peer-reviewed publications and preprints from the lab."
+description = "Publications from the Lange Lab on ubiquitin signaling, cilia and intracellular transport, with PDFs."
 showAuthor = false
 showDate = false
 showReadingTime = false
