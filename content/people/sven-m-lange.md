@@ -20,7 +20,8 @@ featured = "/img/people/Lange_Sven.jpg"
   { google-scholar = "https://scholar.google.com/citations?user=xookvIMAAAAJ" },
   { orcid = "https://orcid.org/0000-0002-6011-8647" },
   { github = "https://github.com/sven-lange" },
-  { bluesky = "https://bsky.app/profile/sven-m-lange.bsky.social" }
+  { bluesky = "https://bsky.app/profile/sven-m-lange.bsky.social" },
+  { linkedin = "https://www.linkedin.com/in/sven-m-lange-700301126/" }
   ]
 +++
 
